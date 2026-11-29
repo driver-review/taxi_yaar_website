@@ -221,6 +221,7 @@ STEPS = """<ol class="steps">
 # Google Ads + Analytics tags + Meta Pixel, identical on every page of the site. Keep in sync with index.html.
 TRACKING = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18545757710"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EM0V8CHY3E"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
