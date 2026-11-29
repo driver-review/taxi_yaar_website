@@ -218,7 +218,7 @@ STEPS = """<ol class="steps">
       </ol>"""
 
 
-# Google Ads tag + Meta Pixel, identical on every page of the site. Keep in sync with index.html.
+# Google Ads + Analytics tags + Meta Pixel, identical on every page of the site. Keep in sync with index.html.
 TRACKING = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18545757710"></script>
 <script>
@@ -226,6 +226,7 @@ TRACKING = """<!-- Google tag (gtag.js) -->
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18545757710');
+  gtag('config', 'G-EM0V8CHY3E');
 
   // Report a conversion when someone heads to Google Play or the App Store.
   // Delegated so it covers every store link on the page, now and later.
