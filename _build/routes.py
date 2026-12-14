@@ -18,6 +18,7 @@ SITE = "https://taxiyaar.com"
 HUB = "outstation-cabs-bangalore"
 RIDER_APP = "https://play.google.com/store/apps/details?id=com.taxiyaar"
 RIDER_IOS = "https://apps.apple.com/in/app/taxiyaar/id6826521290"
+RIDER_OPEN = "/open/rider"  # sends each phone to its own store
 TODAY = datetime.date.today().isoformat()
 # Pages this script doesn't touch keep their real last-modified date in the sitemap.
 LASTMOD = {"privacy/": "2026-09-12", "terms/": "2026-09-12", "delete/": "2026-09-12", "": "2026-09-23"}
@@ -229,10 +230,10 @@ TRACKING = """<!-- Google tag (gtag.js) -->
   gtag('config', 'AW-18545757710');
   gtag('config', 'G-EM0V8CHY3E');
 
-  // Report a conversion when someone heads to Google Play or the App Store.
+  // Report a conversion when someone heads to Google Play or the App Store (directly or via /open/rider).
   // Delegated so it covers every store link on the page, now and later.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="/open/rider"]');
     if (!a) return;
     gtag('event', 'conversion', {
       'send_to': 'AW-18545757710/iV2CCLXohK8dEI6cp4tF'
@@ -255,7 +256,7 @@ TRACKING = """<!-- Google tag (gtag.js) -->
   // Same store-click tracking as the Google tag above, so Meta and Google
   // can be compared on downloads instead of raw visits.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="/open/rider"]');
     if (!a) return;
     fbq('track', 'Lead');
   });
@@ -348,7 +349,7 @@ def page(*, path, title, description, schema, body):
       <a href="/#how">How it works</a>
       <a href="/#drivers">For drivers</a>
     </nav>
-    <a class="btn btn-teal" href="{RIDER_APP}">Get the app</a>
+    <a class="btn btn-teal" href="{RIDER_OPEN}">Get the app</a>
   </div>
 </header>
 
@@ -457,7 +458,7 @@ def route_page(r):
       <h1>Bangalore to {escape(city)} taxi. <em>No random cab.</em></h1>
       <p class="lede">{escape(r["pitch"])} On TaxiYaar <strong>no cab is assigned to you at random</strong>. You see the driver and photos of the exact car before you book, then call them and pay them directly.</p>
       <div class="cta-row">
-        <a class="btn btn-teal" href="{RIDER_APP}">Post your {escape(city)} trip</a>
+        <a class="btn btn-teal" href="{RIDER_OPEN}">Post your {escape(city)} trip</a>
         <a class="btn btn-ghost" href="/{HUB}/">All routes from Bangalore</a>
       </div>
       <dl class="facts-strip">
@@ -560,7 +561,7 @@ def hub_page():
       <h1>Outstation cabs from Bangalore. <em>No random cab.</em></h1>
       <p class="lede">No surprise car at your door. Going out of the city for a weekend, a wedding or a move? Post your trip and verified drivers bid for it. You see <strong>each driver's name, car and reviews</strong> before you choose. You pay them directly, and TaxiYaar takes no commission.</p>
       <div class="cta-row">
-        <a class="btn btn-teal" href="{RIDER_APP}">Post your trip</a>
+        <a class="btn btn-teal" href="{RIDER_OPEN}">Post your trip</a>
         <a class="btn btn-ghost" href="/#how">How it works</a>
       </div>
     </div>

@@ -520,10 +520,10 @@ p { margin: 0; }
   gtag('config', 'AW-18545757710');
   gtag('config', 'G-EM0V8CHY3E');
 
-  // Report a conversion when someone heads to Google Play or the App Store.
+  // Report a conversion when someone heads to Google Play or the App Store (directly or via /open/rider).
   // Delegated so it covers every store link on the page, now and later.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="/open/rider"]');
     if (!a) return;
     gtag('event', 'conversion', {
       'send_to': 'AW-18545757710/iV2CCLXohK8dEI6cp4tF'
@@ -546,7 +546,7 @@ p { margin: 0; }
   // Same store-click tracking as the Google tag above, so Meta and Google
   // can be compared on downloads instead of raw visits.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="/open/rider"]');
     if (!a) return;
     fbq('track', 'Lead');
   });
@@ -900,7 +900,7 @@ src="https://www.facebook.com/tr?id=1657672062809786&ev=PageView&noscript=1"
 </footer>
 
 <div class="dock" aria-label="Get the app">
-  <a class="btn btn-teal" id="dockRider" href="https://play.google.com/store/apps/details?id=com.taxiyaar">Rider app</a>
+  <a class="btn btn-teal" id="dockRider" href="/open/rider">Rider app</a>
   <a class="btn btn-fare" href="https://play.google.com/store/apps/details?id=com.taxiyaar.driver">Driver app</a>
 </div>
 
@@ -947,10 +947,6 @@ src="https://www.facebook.com/tr?id=1657672062809786&ev=PageView&noscript=1"
   ds.forEach(function (d, k) { d.addEventListener("click", function () { showWorry(k); runWorries(); }); });
   showWorry(0);
   runWorries();
-
-  // iPhones get the App Store from the phone bar; everyone else keeps Google Play
-  if (/iPhone|iPad|iPod/i.test(navigator.userAgent))
-    document.getElementById("dockRider").href = "https://apps.apple.com/in/app/taxiyaar/id6826521290";
 
   // Tap a bid: that driver's profile slides in over the bids
   var DRIVERS = [

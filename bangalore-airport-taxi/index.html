@@ -129,7 +129,7 @@
   // Report a conversion when someone heads to Google Play or the App Store.
   // Delegated so it covers every store link on the page, now and later.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="/open/rider"]');
     if (!a) return;
     gtag('event', 'conversion', {
       'send_to': 'AW-18545757710/iV2CCLXohK8dEI6cp4tF'
@@ -152,7 +152,7 @@
   // Same store-click tracking as the Google tag above, so Meta and Google
   // can be compared on downloads instead of raw visits.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="/open/rider"]');
     if (!a) return;
     fbq('track', 'Lead');
   });
@@ -175,7 +175,7 @@ src="https://www.facebook.com/tr?id=1657672062809786&ev=PageView&noscript=1"
       <a href="/#how">How it works</a>
       <a href="/#drivers">For drivers</a>
     </nav>
-    <a class="btn btn-teal" href="https://play.google.com/store/apps/details?id=com.taxiyaar">Get the app</a>
+    <a class="btn btn-teal" href="/open/rider">Get the app</a>
   </div>
 </header>
 
@@ -188,7 +188,7 @@ src="https://www.facebook.com/tr?id=1657672062809786&ev=PageView&noscript=1"
       <h1>Bangalore airport taxi. <em>No surge. No random cab.</em></h1>
       <p class="lede">Other apps raise the price when your flight lands, then send whichever car is nearest. On TaxiYaar, <strong>drivers quote you their own price</strong> and you <strong>choose the car and the driver</strong>: see photos of the actual car and their ratings before you accept, then pay the driver directly.</p>
       <div class="cta-row">
-        <a class="btn btn-teal" href="https://play.google.com/store/apps/details?id=com.taxiyaar">Post your airport trip</a>
+        <a class="btn btn-teal" href="/open/rider">Post your airport trip</a>
         <a class="btn btn-ghost" href="/#how">How it works</a>
       </div>
       <dl class="facts-strip">

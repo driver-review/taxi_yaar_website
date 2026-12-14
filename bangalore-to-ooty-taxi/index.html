@@ -163,10 +163,10 @@
   gtag('config', 'AW-18545757710');
   gtag('config', 'G-EM0V8CHY3E');
 
-  // Report a conversion when someone heads to Google Play or the App Store.
+  // Report a conversion when someone heads to Google Play or the App Store (directly or via /open/rider).
   // Delegated so it covers every store link on the page, now and later.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="/open/rider"]');
     if (!a) return;
     gtag('event', 'conversion', {
       'send_to': 'AW-18545757710/iV2CCLXohK8dEI6cp4tF'
@@ -189,7 +189,7 @@
   // Same store-click tracking as the Google tag above, so Meta and Google
   // can be compared on downloads instead of raw visits.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="/open/rider"]');
     if (!a) return;
     fbq('track', 'Lead');
   });
@@ -212,7 +212,7 @@ src="https://www.facebook.com/tr?id=1657672062809786&ev=PageView&noscript=1"
       <a href="/#how">How it works</a>
       <a href="/#drivers">For drivers</a>
     </nav>
-    <a class="btn btn-teal" href="https://play.google.com/store/apps/details?id=com.taxiyaar">Get the app</a>
+    <a class="btn btn-teal" href="/open/rider">Get the app</a>
   </div>
 </header>
 
@@ -225,7 +225,7 @@ src="https://www.facebook.com/tr?id=1657672062809786&ev=PageView&noscript=1"
       <h1>Bangalore to Ooty taxi. <em>No random cab.</em></h1>
       <p class="lede">Through two tiger reserves and up into the Nilgiris. It&#x27;s one of the prettiest drives from Bengaluru, and it has rules worth planning around. On TaxiYaar <strong>no cab is assigned to you at random</strong>. You see the driver and photos of the exact car before you book, then call them and pay them directly.</p>
       <div class="cta-row">
-        <a class="btn btn-teal" href="https://play.google.com/store/apps/details?id=com.taxiyaar">Post your Ooty trip</a>
+        <a class="btn btn-teal" href="/open/rider">Post your Ooty trip</a>
         <a class="btn btn-ghost" href="/outstation-cabs-bangalore/">All routes from Bangalore</a>
       </div>
       <dl class="facts-strip">
