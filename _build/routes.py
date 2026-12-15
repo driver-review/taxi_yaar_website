@@ -19,9 +19,9 @@ HUB = "outstation-cabs-bangalore"
 RIDER_APP = "https://play.google.com/store/apps/details?id=com.taxiyaar"
 RIDER_IOS = "https://apps.apple.com/in/app/taxiyaar/id6826521290"
 RIDER_OPEN = "/open/rider"  # sends each phone to its own store
-TODAY = datetime.date.today().isoformat()
+TODAY = "2026-12-14"  # pinned: default lastmod for pages without a LASTMOD entry (date.today() rewrote every lastmod on each run)
 # Pages this script doesn't touch keep their real last-modified date in the sitemap.
-LASTMOD = {"privacy/": "2026-09-12", "terms/": "2026-09-12", "delete/": "2026-09-12", "": "2026-09-23"}
+LASTMOD = {"privacy/": "2026-09-12", "terms/": "2026-09-12", "delete/": "2026-09-12", "": "2026-09-23", "bangalore-airport-taxi/": "2026-12-14"}
 
 
 def interstate(state):
@@ -597,7 +597,7 @@ def hub_page():
 
 
 def sitemap():
-    paths = ["", f"{HUB}/"] + [f'{r["slug"]}/' for r in ROUTES] + ["privacy/", "terms/", "delete/"]
+    paths = ["", f"{HUB}/", "bangalore-airport-taxi/"] + [f'{r["slug"]}/' for r in ROUTES] + ["privacy/", "terms/", "delete/"]
     urls = "\n".join(f"  <url>\n    <loc>{SITE}/{p}</loc>\n    <lastmod>{LASTMOD.get(p, TODAY)}</lastmod>\n  </url>" for p in paths)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n")
